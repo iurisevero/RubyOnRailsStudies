@@ -5,28 +5,26 @@ $database = [
   {username: "iurisevero4", password: "1231231234"},
 ]
 
-def check_login(username, password)
-  $database.each do | account |
-    if account[:username] == username && account[:password] == password
-      return account
-    end
+def check_login(login)
+  $database.find do |account|
+    account[:username] == login[:username] &&
+      account[:password] == login[:password]
   end
-
-  return nil
 end
 
 def get_login
   print "Username: "
   username = gets.chomp
-  print "Passworkd: "
+  print "Password: "
   password = gets.chomp
 
   return {username: username, password: password}
 end
 
-def finish?
-  puts "Press 'n' to quit or any other key to continue: "
-  input = gets.chomp
+def quit?
+  puts
+  puts "Press 'n' to quit or any other key to continue"
+  input = gets.chomp.downcase
 
   return input == 'n'
 end
@@ -42,7 +40,7 @@ counter = 0
 
 while counter < 3 
   login = get_login
-  account = check_login(login[:username], login[:password])
+  account = check_login(login)
   if account.nil?
     puts "Credentials were not correct"
   else 
@@ -50,10 +48,9 @@ while counter < 3
     break
   end
 
-  if finish? 
-    break
-  end
+  break if quit? 
   counter += 1
 end
 
+puts "You have exceeded the number of attempts" if counter == 3
 puts "Finishing program..."
