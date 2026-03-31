@@ -1,12 +1,12 @@
-$database = [
+database = [
   {username: "iurisevero", password: "123123123"},
   {username: "iurisevero2", password: "123123123123"},
   {username: "iurisevero3", password: "123123"},
   {username: "iurisevero4", password: "1231231234"},
 ]
 
-def check_login(login)
-  $database.find do |account|
+def check_login(login, database)
+  database.find do |account|
     account[:username] == login[:username] &&
       account[:password] == login[:password]
   end
@@ -40,7 +40,7 @@ counter = 0
 
 while counter < 3 
   login = get_login
-  account = check_login(login)
+  account = check_login(login, database)
   if account.nil?
     puts "Credentials were not correct"
   else 
