@@ -1,0 +1,23 @@
+#logo {
+    float: left;
+    font-size: 1.7em;
+    color: white;
+    letter-spacing: -1px;
+    font-weight: bold;
+}
+
+#home-container {
+    margin-top: 25px;
+}
+
+#container-img {
+    background-image: url('writing-bg.jpg') !important;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 425px;
+}
+
+.footer {
+    flex-shrink: none;
+}
