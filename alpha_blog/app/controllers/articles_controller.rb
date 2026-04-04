@@ -14,6 +14,7 @@ class ArticlesController < ApplicationController
 
   def create
     @article = Article.new(article_params)
+    @article.user_ir = User.first.id
     if @article.save
       flash[:notice] = "Article #{@article.title} was created successfully."
       redirect_to @article
