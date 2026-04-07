@@ -34,6 +34,7 @@
             <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
               <li><%= link_to 'View profile', user_path(current_user), class: "dropdown-item" %></li>
               <li><%= link_to "Edit profile", edit_user_path(current_user), class: "dropdown-item" %></li>
+              <li><%= link_to "Delete profile", user_path(current_user), class: "dropdown-item text-danger", data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %></li>
               <li><%= link_to "Logout", logout_path, class: "dropdown-item", data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %></li>
             </ul>
           </li>

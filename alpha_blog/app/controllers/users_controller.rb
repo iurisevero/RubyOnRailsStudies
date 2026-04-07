@@ -40,7 +40,7 @@ class UsersController < ApplicationController
 
   def destroy
     if @user.destroy
-      flash[:notice] = "Your account information was deleted successfully."
+      flash[:notice] = "Your account and all associated articles were deleted successfully."
       session[:user_id] = nil
       redirect_to root_path
     else
