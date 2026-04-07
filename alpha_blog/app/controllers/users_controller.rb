@@ -27,7 +27,7 @@ class UsersController < ApplicationController
 
   def update
     if @user.update(user_params)
-      flash[:notice] = "User #{@user.title} was updated successfully."
+      flash[:notice] = "Your account information was updated successfully."
       redirect_to @user
     else
       render "edit", status: :unprocessable_entity
@@ -36,10 +36,10 @@ class UsersController < ApplicationController
 
   def destroy
     if @user.destroy
-      flash[:notice] = "User #{@user.title} was deleted successfully."
+      flash[:notice] = "Your account information was deleted successfully."
       redirect_to users_path
     else
-      flash[:notice] = "Error deleting user #{@user.title}: #{@user.errors.full_messages}"
+      flash[:notice] = "Error deleting user #{@user.username}: #{@user.errors.full_messages}"
     end
   end
 
