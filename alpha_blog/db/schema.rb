@@ -10,7 +10,13 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_04_07_224631) do
+ActiveRecord::Schema[8.1].define(version: 2026_04_08_171432) do
+  create_table "article_categories", force: :cascade do |t|
+    t.integer "article_id"
+    t.integer "category_id"
+    t.index ["article_id", "category_id"], name: "index_article_categories_on_article_id_and_category_id", unique: true
+  end
+
   create_table "articles", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.text "description"

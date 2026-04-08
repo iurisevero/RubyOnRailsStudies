@@ -1,5 +1,6 @@
 class CategoriesController < ApplicationController
   before_action :require_admin, except: [ :index, :show ]
+  before_action :set_category, only: [ :show, :edit, :update, :destroy ]
 
   def new
     @category = Category.new
@@ -10,7 +11,7 @@ class CategoriesController < ApplicationController
   end
 
   def show
-    @category = Category.find(params[:id])
+    @articles = @category.articles.paginate(page: params[:page], per_page: 5)
   end
 
   def create
@@ -23,7 +24,32 @@ class CategoriesController < ApplicationController
     end
   end
 
+  def edit
+  end
+
+  def update
+    if @category.update(category_params)
+      flash[:notice] = "Category was updated successfully."
+      redirect_to @category
+    else
+      render "edit", status: :unprocessable_entity
+    end
+  end
+
+  def destroy
+    if @category.destroy
+      flash[:notice] = "Category #{@category.name} was deleted successfully."
+      redirect_to categorys_path
+    else
+      flash[:notice] = "Error deleting category #{@category.name}: #{@category.errors.full_messages}"
+    end
+  end
+
   private
+  def set_category
+    @category = Category.find(params[:id])
+  end
+
   def category_params
     params.require(:category).permit(:name)
   end
